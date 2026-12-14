@@ -2,6 +2,23 @@
 
 版本号规则见 [docs/RELEASE.md](docs/RELEASE.md)：修 bug / 改文案走 patch，加功能走 minor，改工具参数或答案格式走 major。
 
+## 0.5.2
+
+跟 DSH 0.2.2-rc.5 对齐（升级指南逐条核对的结果）。
+
+**改动**
+
+- `engines.dsh: ">=0.2.2-rc.1"`：DSH 0.2.1-alpha.3 起插件兼容性**先看 `engines.dsh`**，没写就只看 `peerDependencies`（我们两个都没写，等于"什么版本都行"）。现在显式声明支持的 DSH 范围。
+- `engines.node: ">=24.9.0"`、CI 改 Node 24：DSH 0.2.1-rc.2 起要求 Node 24.9+，不再支持 Node 22。代码本身没用到 24 专有 API，但环境基线跟着 DSH 走。
+- README 中英双版的 Node 版本要求同步。
+
+**核对过、不需要改的**
+
+- **工具注册**：`ctx.tools.register()` 在 `@deepseek-ai/dsh-tools` 里自己用 `layers.effect` 包住（返回 disposer），我们的直接调用已经是 effect-owned，贴合 "Registrations stay effect-owned"，无需再套 `ctx.effect`。
+- **工具呈现**（`tool-presentation-mode`）：我们没配 presentation 模式，不涉及。
+- **子路径插件清单**（`subpath-plugin-display-manifest`）：我们是包根插件，用 `./locale/*.json` + `./icon`，本来就是新形式。
+- 其余指南（搜索凭据、账号通知、CUA、Forge、终端、Schedule、子代理、投影等）不涉及本插件用到的面。
+
 ## 0.5.1
 
 0.5.0 之后接着修的那一批智慧树适配细节（当时已入库，这次打上版本并清掉遗留的探针脚本）。

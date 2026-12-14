@@ -229,7 +229,7 @@ Chrome 用独立目录，**登录态和 Edge 分开**：切到 Chrome 要单独�
 |---|---|
 | DSH | 桌面版（Electron），宿主提供 `tools` / `commands` 服务 |
 | 浏览器 | Windows 上 Edge 或 Chrome；macOS 走 `/Applications/*.app`；Linux 走 `/usr/bin`、`/snap/bin` |
-| Node | **22.13+**（用到全局 `WebSocket`） |
+| Node | **24.9+**（DSH 自 0.2.1-rc.2 起要求 Node 24；插件用到全局 `WebSocket`） |
 | 其它 | 运行时零依赖：不装 npm 包、不装 Python 包 |
 
 macOS / Linux 的浏览器路径已有测试覆盖，但没在真机上跑过完整流程，见 [issues](https://github.com/QwQBiG/dsh-quiz/issues)。
