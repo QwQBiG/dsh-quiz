@@ -2,6 +2,23 @@
 
 版本号规则见 [docs/RELEASE.md](docs/RELEASE.md)：修 bug / 改文案走 patch，加功能走 minor，改工具参数或答案格式走 major。
 
+## 0.5.1
+
+0.5.0 之后接着修的那一批智慧树适配细节（当时已入库，这次打上版本并清掉遗留的探针脚本）。
+
+**修正**
+
+- **选项字母不可靠**：平台每次保存都会重排选项，按字母点击会点错。改为在读取时把答案映射成**选项文本**，此后按文本定位与比对；同时按文本回读校验（不一致时报告期望/实际文本组）。
+- **点文字无效**：智慧树的点击处理器在选项圆圈上（`img.flagChecked`），不在文字区。定位坐标改为圆圈中心。
+- **页面每次点击后重绘**：点击后重新定位再比对，最多三轮；判断题对合成鼠标事件不响应时退到 DOM `click()`。
+- 幂等：只点"该选而未选"和"不该选而已选"的行，多选题不会因为重复点击被反选。
+- 读题带轮询（Vue 路由要等挂载）；读不到题干的卷子尝试从 `doHomework` 响应取 `questionDtos[].name`（该页走的不是这个接口时会退回占位标题）。
+- `Page.captureJson` / `Page.reload` / `Page.screenshot({clip})` 三个 CDP 辅助；`jsonSafe` 统一工具返回值，避免宿主报 `value is not lossless JSON`。
+
+**整理**
+
+- 删掉一次性探针脚本（`tools/answer-zhs.mjs` 等 12 个），只留 `cli / inspect / capture-fixture / probe / clip-stems`；`clip-stems` 的截图改为写到系统临时目录，不进仓库。
+
 ## 0.5.0
 
 智慧树（知到）接进通用流程：`quiz_read` / `quiz_fill` / `quiz_check` 三个工具直接可用，`quiz_open` 换链接即可。
