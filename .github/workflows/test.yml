@@ -38,7 +38,7 @@ jobs:
           exit $fail
 
   unit:
-    name: unit (${{ matrix.os }}, node 22.13)
+    name: unit (${{ matrix.os }}, node 24)
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
