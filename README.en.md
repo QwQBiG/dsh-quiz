@@ -229,7 +229,7 @@ Maintainer release steps: [docs/RELEASE.md](docs/RELEASE.md).
 |---|---|
 | DSH | Desktop (Electron), providing the `tools` / `commands` services |
 | Browser | Edge or Chrome on Windows; `/Applications/*.app` on macOS; `/usr/bin`, `/snap/bin` on Linux |
-| Node | **22.13+** (uses the global `WebSocket`) |
+| Node | **24.9+** (DSH requires Node 24 since 0.2.1-rc.2; the plugin uses the global `WebSocket`) |
 | Other | Zero runtime dependencies: no npm installs, no Python packages |
 
 macOS and Linux browser paths are covered by tests but have not been exercised end to end on real hardware — see [issues](https://github.com/QwQBiG/dsh-quiz/issues).
